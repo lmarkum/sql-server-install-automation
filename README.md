@@ -2,6 +2,8 @@
 
 Automates the installation and configuration of SQL Server using PowerShell and dbatools.
 
+This script performs a full SQL Server installation and modifies system configuration. Review all parameters and adapt appropriately for your environment before use.
+
 ## Why this project
 
 Installing SQL Server manually is:
@@ -10,8 +12,8 @@ Installing SQL Server manually is:
 - inconsistent across machines
 
 This script ensures:
-- ✅ consistent installs
-- ✅ automated configuration
+- consistent installs
+- automated configuration
 
 ---
 
@@ -39,7 +41,7 @@ Before running the script, ensure:
 
 Update these variables in the script as needed:
 
-```powershell
+## powershell
 $AuthMode     = 'Mixed'
 
 $Feature      = 'Default'  
