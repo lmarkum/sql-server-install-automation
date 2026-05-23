@@ -1,6 +1,6 @@
 ﻿$AuthMode     = 'Mixed'
 $Feature      = 'Default'   # dbatools: Default installs Engine, Replication, FullText, Tools. Options are : Default,All,Engine,Tools,Replication,FullText,DataQuality,PolyBase,MachineLearning,AnalysisServices,ReportingServices,IntegrationServices
-$Version      = 2017 ## 2016, 2017, 2019, 2022, 2025
+$Version      = 2017 # 2016, 2017, 2019, 2022, 2025
 $SqlInstance  = 'Switzer\SQL2017Test'
 $InstancePath = 'C:\Program Files\Microsoft SQL Server'
 $MediaPath    = 'C:\SQLServerMedia\SQL Server 2017\Developer_ENU' #This is the location of extracted installation media. Extracted media is a requirement.
@@ -28,11 +28,11 @@ $params = @{
 
 # Prompt only when needed / desired
 $EngineCredential = Get-Credential -Message "SQL Server Engine service account"
-$params.EngineCredential = $EngineCredential  # supported by Install-DbaInstance [1](https://onedrive.live.com/?id=23af3865-d5d0-4154-a30d-23de958e31fb&cid=f1d038831208603d&web=1)
+$params.EngineCredential = $EngineCredential  # supported by Install-DbaInstance 
 
 if ($AuthMode -eq 'Mixed') {
   $SaCredential = Get-Credential -Message "sa password" -UserName "sa"
-  $params.SaCredential = $SaCredential        # supported by Install-DbaInstance [1](https://onedrive.live.com/?id=23af3865-d5d0-4154-a30d-23de958e31fb&cid=f1d038831208603d&web=1)
+  $params.SaCredential = $SaCredential        # supported by Install-DbaInstance 
 }
 
 # Normalize Feature to list for reliable checks
