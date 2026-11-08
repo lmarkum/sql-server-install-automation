@@ -30,6 +30,9 @@ $params = @{
 $EngineCredential = Get-Credential -Message "SQL Server Engine service account"
 $params.EngineCredential = $EngineCredential  # supported by Install-DbaInstance 
 
+$AgentCredential = Get-Credential -Message "SQL Server Agent service account"
+$params.AgentCredential = $AgentCredential
+
 if ($AuthMode -eq 'Mixed') {
   $SaCredential = Get-Credential -Message "sa password" -UserName "sa"
   $params.SaCredential = $SaCredential        # supported by Install-DbaInstance 
