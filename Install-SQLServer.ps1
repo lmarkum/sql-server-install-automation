@@ -1,16 +1,43 @@
-﻿$AuthMode     = 'Mixed'
+<#
+
+Due to errors related to delegation of credentials when attempting to run from a remote machine and using CREDSSP,
+this script is meant to be ran locally on the machine where the SQL Server installation is to take place.
+
+Set the variables at the top of the script to fit your environment and needs.
+#>
+
+$AuthMode     = 'Mixed'
 $Feature      = 'Default'   # dbatools: Default installs Engine, Replication, FullText, Tools. Options are : Default,All,Engine,Tools,Replication,FullText,DataQuality,PolyBase,MachineLearning,AnalysisServices,ReportingServices,IntegrationServices
-$Version      = 2017 # 2016, 2017, 2019, 2022, 2025
-$SqlInstance  = 'Switzer\SQL2017Test'
-$InstancePath = 'C:\Program Files\Microsoft SQL Server'
-$MediaPath    = 'C:\SQLServerMedia\SQL Server 2017\Developer_ENU' #This is the location of extracted installation media. Extracted media is a requirement.
-$DataPath     = 'C:\SQLData'
-$LogPath      = 'C:\SQLLog'
-$TempPath     = 'C:\SQLTempdb'
+$Version      = 2025 # 2016, 2017, 2019, 2022, 2025
+$SqlInstance  = 'sqltest'
+$InstancePath = 'D:\Program Files\Microsoft SQL Server'
+$MediaPath    = 'C:\SQLServerISOs\SQLServer2025-EntDevISOContents' #This is the location of extracted installation media. Extracted media is a requirement.
+$DataPath     = 'D:\SQLData'
+$LogPath      = 'L:\SQLLog'
+$TempPath     = 'T:\SQLTempdb'
 $ErrorActionPreference = 'Stop'
 
+<#
+Validate media and create directories for SQL Server installation if they do not exist 
+#>
+Write-Host "Preparing installation directories on $env:COMPUTERNAME"
 
-if (-not (Test-Path $MediaPath)) { throw "SQL setup media path not found: $MediaPath" }
+    $SetupPath = Join-Path -Path $MediaPath -ChildPath 'setup.exe'
+
+    if (-not (Test-Path -LiteralPath $SetupPath -PathType Leaf)) {
+        throw "SQL setup.exe not found in $MediaPath"
+    }
+
+    foreach ($FolderPath in @($DataPath, $LogPath, $TempPath)) {
+        if (-not (Test-Path -LiteralPath $FolderPath -PathType Container)) {
+            New-Item -Path $FolderPath -ItemType Directory |
+                Out-Null
+
+            Write-Host "Created $FolderPath"
+        }
+    }
+
+Write-Host "Launching installation from $env:COMPUTERNAME to $SqlInstance"
 
 # Base parameters
 $params = @{
@@ -53,3 +80,4 @@ if ($featureList -contains 'ReportingServices') {
 
 
 Install-DbaInstance @params
+
