@@ -1,6 +1,6 @@
-# SQL Server Installation Automation (PowerShell + dbatools)
+# SQL Server Installation Automation (PowerShell + DBATools + T-SQL)
 
-Automates the installation and configuration of SQL Server using PowerShell and dbatools.
+Automates the installation and configuration of SQL Server using PowerShell, DBATools and T-SQL.
 
 This script performs a full SQL Server installation and modifies system configuration. Review all parameters and adapt appropriately for your environment before use.
 
@@ -22,7 +22,9 @@ This script ensures:
 - Installs SQL Server silently using dbatools
 - Configures SQL instance paths and settings
 - Applies recommended privileges (IFI, LPIM)
-
+- Creates a DBAUtility database and installs foundational troubleshooting procedures and Ola Hallengren's Maintenance Solution.
+- Sets server level options for Cost Threshold for Parallelism, Max Server Memory, backup compression and optimize for ad hoc workloads.
+- The scripting deliberately mixes the use of T-SQL and PowerShell to show that existing T-SQL scripts can be leveraged so as to avoid re-writing everything in PowerShell before automating these processes.
 ---
 
 ## Quick Start
@@ -31,11 +33,8 @@ This script ensures:
 
 Before running the script, ensure:
 
-1. SQL Server installation media is **extracted** and accessible locally (ISO must be unpacked).
-2. You have a separate process/script for **post-install configuration** (MAXDOP, memory, etc.).
-3. You review and update the parameters below.
-4. Ensure all paths exist or will be created prior to execution.
-
+1. You review and update the parameters below.
+2. DBATools is installed on the target machine. Often remote execution of the scripts will not work due to restrictions in Windows environments regarding credential delegation. In those cases, DBATools will need to be installed on the machine where the SQL Server is to be installed and configured.
 
 ## Configuration Parameters
 
