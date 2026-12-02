@@ -29,14 +29,22 @@ This script ensures:
 
 ## Quick Start
 
-
-
 Before running the script, ensure:
 
-1. You review and update the parameters below.
+1. You review and update the parameters in each script.
 2. DBATools is installed on the target machine. Often remote execution of the scripts will not work due to restrictions in Windows environments regarding credential delegation. In those cases, DBATools will need to be installed on the machine where the SQL Server is to be installed and configured.
+3. Copy any .sql files to a central location for use with the PowerShell scripts. This location should be local to the target instance.
 
-## Configuration Parameters
+## Script Order
+
+1. ExtractSQLserverISO.ps1
+2. Install-SQLServer.ps1
+3. Update-DBAInstance.ps1
+4. DBAUtilityCompleteSetup.ps1
+5. SetServerLevelOptions.ps1
+
+
+## Configuration Parameters in the Install-SQLServer.ps1 file
 
 Update these variables in the script as needed:
 
